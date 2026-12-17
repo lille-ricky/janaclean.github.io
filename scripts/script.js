@@ -9,10 +9,15 @@ const translations = {
         "hero.badge": "Bruxelles & 19 communes",
         "hero.title": "Espaces impeccables, excellence bruxelloise",
         "hero.subtitle": "Nettoyage pour particuliers, syndics et entreprises à Bruxelles. Devis gratuit sous 24 heures.",
-        "hero.audience": "Particuliers · Bureaux · Syndics · Fin de chantier",
+        "hero.tag1": "Particuliers",
+        "hero.tag2": "Bureaux",
+        "hero.tag3": "Syndics",
+        "hero.tag4": "Fin de chantier",
         "hero.btn": "Demander un devis gratuit",
         "hero.btn2": "Nos services",
-        "hero.note": "Réponse sous 24 h · Sans engagement · Entreprise locale",
+        "hero.note1": "Réponse sous 24 h",
+        "hero.note2": "Sans engagement",
+        "hero.note3": "Entreprise locale",
         "stat1.n": "19",
         "stat1.l": "communes desservies",
         "stat2.n": "24 h",
@@ -108,10 +113,15 @@ const translations = {
         "hero.badge": "Brussel & 19 gemeenten",
         "hero.title": "Smeteloze ruimtes, Brusselse excellentie",
         "hero.subtitle": "Schoonmaak voor particulieren, syndici en bedrijven in Brussel. Gratis offerte binnen 24 uur.",
-        "hero.audience": "Particulieren · Kantoren · Syndici · Oplevering",
+        "hero.tag1": "Particulieren",
+        "hero.tag2": "Kantoren",
+        "hero.tag3": "Syndici",
+        "hero.tag4": "Oplevering",
         "hero.btn": "Gratis offerte aanvragen",
         "hero.btn2": "Onze diensten",
-        "hero.note": "Antwoord binnen 24 u · Vrijblijvend · Lokaal bedrijf",
+        "hero.note1": "Antwoord binnen 24 u",
+        "hero.note2": "Vrijblijvend",
+        "hero.note3": "Lokaal bedrijf",
         "stat1.n": "19",
         "stat1.l": "gemeenten",
         "stat2.n": "24 u",
@@ -207,10 +217,15 @@ const translations = {
         "hero.badge": "Brussels & 19 municipalities",
         "hero.title": "Spotless spaces, Brussels excellence",
         "hero.subtitle": "Cleaning for homeowners, property managers and businesses in Brussels. Free quote within 24 hours.",
-        "hero.audience": "Homes · Offices · Building managers · End-of-works",
+        "hero.tag1": "Homes",
+        "hero.tag2": "Offices",
+        "hero.tag3": "Building managers",
+        "hero.tag4": "End-of-works",
         "hero.btn": "Request a free quote",
         "hero.btn2": "Our services",
-        "hero.note": "Reply within 24 h · No obligation · Local company",
+        "hero.note1": "Reply within 24 h",
+        "hero.note2": "No obligation",
+        "hero.note3": "Local company",
         "stat1.n": "19",
         "stat1.l": "municipalities served",
         "stat2.n": "24 h",
@@ -301,6 +316,19 @@ const translations = {
 document.addEventListener('DOMContentLoaded', () => {
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const coarsePointer = matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+    /* —— Page-load cleanup wipe —— */
+    if (!reduceMotion) {
+        document.body.classList.add('is-loading');
+        const wipe = document.createElement('div');
+        wipe.className = 'page-wipe';
+        wipe.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(wipe);
+        window.setTimeout(() => {
+            document.body.classList.remove('is-loading');
+        }, 180);
+        window.setTimeout(() => wipe.remove(), 1100);
+    }
 
     /* —— Custom cursor (skip on touch / reduced motion) —— */
     const cursor = document.getElementById('soap-cursor');
@@ -409,7 +437,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const langButtons = document.querySelectorAll('.lang-btn');
     let currentLang = 'fr';
 
-    function setLanguage(lang) {
+    const mainEl = document.querySelector('main');
+
+    function applyLanguage(lang) {
         if (!translations[lang]) return;
         currentLang = lang;
         document.documentElement.lang = lang;
@@ -428,8 +458,24 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    function setLanguage(lang, animate) {
+        if (!translations[lang] || lang === currentLang && animate) return;
+        if (!animate || reduceMotion || !mainEl) {
+            applyLanguage(lang);
+            return;
+        }
+        mainEl.classList.add('lang-swap');
+        window.setTimeout(() => {
+            applyLanguage(lang);
+            mainEl.classList.remove('lang-swap');
+        }, 180);
+    }
+
     langButtons.forEach(btn => {
-        btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang')));
+        btn.addEventListener('click', () => {
+            const lang = btn.getAttribute('data-lang');
+            setLanguage(lang, true);
+        });
     });
 
     let initial = 'fr';
@@ -442,7 +488,21 @@ document.addEventListener('DOMContentLoaded', () => {
             else if (nav.startsWith('en')) initial = 'en';
         }
     } catch (_) { /* ignore */ }
-    setLanguage(initial);
+    applyLanguage(initial);
+
+    /* —— In-page section transitions on nav/CTA jumps —— */
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', () => {
+            const id = link.getAttribute('href');
+            if (!id || id === '#') return;
+            const target = document.querySelector(id);
+            if (!target || reduceMotion) return;
+            window.setTimeout(() => {
+                target.classList.add('flash-in');
+                window.setTimeout(() => target.classList.remove('flash-in'), 600);
+            }, 280);
+        });
+    });
 
     /* —— Contact form —— */
     const contactForm = document.getElementById('contact-form');
