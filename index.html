@@ -3,24 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jana Cleaning, votre professionnel de la propreté!</title>
+    <title>Jana Cleaning — Nettoyage à Bruxelles &amp; 19 communes</title>
+    <meta name="description" content="Jana Cleaning : nettoyage résidentiel, fin de chantier et bureaux à Bruxelles et dans les 19 communes. Devis gratuit sous 24 h. Entreprise locale, équipe discrète, produits écoresponsables.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://janacleaning.be/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_BE">
+    <meta property="og:title" content="Jana Cleaning — Nettoyage à Bruxelles">
+    <meta property="og:description" content="Nettoyage résidentiel, fin de chantier et bureaux à Bruxelles et 19 communes. Devis gratuit sous 24 h.">
+    <meta property="og:url" content="https://janacleaning.be/">
+    <meta property="og:image" content="assets/jana_logo_big.jpeg">
+    <meta property="og:site_name" content="Jana Cleaning">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jana Cleaning — Nettoyage à Bruxelles">
+    <meta name="twitter:description" content="Nettoyage résidentiel, fin de chantier et bureaux. Devis sous 24 h.">
+    <meta name="twitter:image" content="assets/jana_logo_big.jpeg">
+
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2360a5fa'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 8 L86 22 V48 C86 72 68 88 50 94 C32 88 14 72 14 48 V22 Z' fill='none' stroke='url(%23g)' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M55 26 V64 C55 75 43 78 37 70 C33 64 36 56 42 54' fill='none' stroke='url(%23g)' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M55 36 C61 28 74 30 74 41 C74 51 55 62 55 62' fill='none' stroke='url(%23g)' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles/style.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Jana Cleaning",
+      "description": "Nettoyage résidentiel, fin de chantier et bureaux à Bruxelles et dans les 19 communes.",
+      "url": "https://janacleaning.be/",
+      "image": "assets/jana_logo_big.jpeg",
+      "email": "contact@janacleaning.be",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bruxelles",
+        "addressRegion": "Bruxelles-Capitale",
+        "addressCountry": "BE"
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Région de Bruxelles-Capitale"
+      },
+      "priceRange": "€€",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "08:00",
+        "closes": "18:00"
+      }
+    }
+    </script>
 </head>
 <body>
-
-    <div class="soap-cursor" id="soap-cursor"></div>
+    <a class="skip-link" href="#main">Aller au contenu</a>
+    <div class="soap-cursor" id="soap-cursor" aria-hidden="true"></div>
 
     <header class="main-header">
         <div class="nav-container">
-            <a href="#" class="logo">
-                <img src="assets/jana_logo.png" alt="Jana Cleaning" class="nav-logo-img">
+            <a href="#top" class="logo">
+                <img src="assets/jana_logo.png" alt="Jana Cleaning" class="nav-logo-img" width="38" height="38">
                 <span class="logo-text">Jana <span class="logo-accent">Cleaning</span></span>
             </a>
-            
+
             <div class="nav-right">
-                <div class="lang-switcher" role="group" aria-label="Sélecteur de langue">
-                    <button class="lang-btn active" data-lang="fr" title="Français">
+                <a class="header-contact" href="mailto:contact@janacleaning.be" title="E-mail">
+                    <span class="header-contact-label">contact@janacleaning.be</span>
+                </a>
+                <div class="lang-switcher" role="group" aria-label="Language">
+                    <button type="button" class="lang-btn active" data-lang="fr" title="Français" aria-pressed="true">
                         <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
                             <rect width="1" height="2" x="0" fill="#000000"/>
                             <rect width="1" height="2" x="1" fill="#FDDA24"/>
@@ -28,7 +77,7 @@
                         </svg>
                         <span>FR</span>
                     </button>
-                    <button class="lang-btn" data-lang="nl" title="Nederlands">
+                    <button type="button" class="lang-btn" data-lang="nl" title="Nederlands" aria-pressed="false">
                         <svg class="flag-icon" viewBox="0 0 3 2" aria-hidden="true">
                             <rect width="1" height="2" x="0" fill="#000000"/>
                             <rect width="1" height="2" x="1" fill="#FDDA24"/>
@@ -36,7 +85,7 @@
                         </svg>
                         <span>NL</span>
                     </button>
-                    <button class="lang-btn" data-lang="en" title="English">
+                    <button type="button" class="lang-btn" data-lang="en" title="English" aria-pressed="false">
                         <svg class="flag-icon" viewBox="0 0 60 30" aria-hidden="true">
                             <rect width="60" height="30" fill="#012169"/>
                             <path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="6"/>
@@ -47,72 +96,102 @@
                         <span>EN</span>
                     </button>
                 </div>
-                <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+                <a href="#contact" class="btn btn-primary nav-cta" data-i18n="nav.book">Devis</a>
             </div>
-
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#services" data-i18n="nav.services">Services</a></li>
-                <li><a href="#about" data-i18n="nav.about">À propos</a></li>
-                <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-                <li><a href="#privacy" data-i18n="nav.privacy">Confidentialité</a></li>
-                <li><a href="#contact" class="btn btn-primary nav-cta" data-i18n="nav.book">Devis</a></li>
-            </ul>
         </div>
     </header>
 
-    <main>
-        <section class="hero">
+    <main id="main">
+        <section class="hero" id="top">
             <div class="hero-content fade-in-up">
                 <span class="eyebrow" data-i18n="hero.badge">Bruxelles &amp; 19 communes</span>
-                <h1 data-i18n="hero.title">Espaces Impeccables, Excellence Bruxelloise</h1>
-                <p data-i18n="hero.subtitle">Jana Cleaning propose des solutions de nettoyage résidentiel et commercial adaptées aux exigences des intérieurs et bureaux à Bruxelles.</p>
+                <h1 data-i18n="hero.title">Espaces impeccables, excellence bruxelloise</h1>
+                <p data-i18n="hero.subtitle">Nettoyage pour particuliers, syndics et entreprises à Bruxelles. Devis gratuit sous 24 heures.</p>
+                <p class="hero-audience" data-i18n="hero.audience">Particuliers · Bureaux · Syndics · Fin de chantier</p>
                 <div class="hero-actions">
                     <a href="#contact" class="btn btn-primary" data-i18n="hero.btn">Demander un devis gratuit</a>
                     <a href="#services" class="btn btn-secondary" data-i18n="hero.btn2">Nos services</a>
                 </div>
+                <p class="hero-note" data-i18n="hero.note">Réponse sous 24 h · Sans engagement · Entreprise locale</p>
             </div>
             <div class="hero-image-container fade-in">
                 <div class="hero-image-wrapper">
-                    <img src="assets/grand_place.jpg" alt="Intérieur propre à Bruxelles" class="hero-img">
+                    <img src="assets/grand_place.jpg" alt="Bruxelles — zone d'intervention Jana Cleaning" class="hero-img" width="800" height="500">
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-bar" aria-label="Points forts">
+            <div class="stats-inner">
+                <div class="stat">
+                    <strong data-i18n="stat1.n">19</strong>
+                    <span data-i18n="stat1.l">communes desservies</span>
+                </div>
+                <div class="stat">
+                    <strong data-i18n="stat2.n">24 h</strong>
+                    <span data-i18n="stat2.l">pour votre devis</span>
+                </div>
+                <div class="stat">
+                    <strong data-i18n="stat3.n">Éco</strong>
+                    <span data-i18n="stat3.l">produits responsables</span>
+                </div>
+                <div class="stat">
+                    <strong data-i18n="stat4.n">Local</strong>
+                    <span data-i18n="stat4.l">équipe bruxelloise</span>
                 </div>
             </div>
         </section>
 
         <section id="services" class="section">
             <div class="section-header scroll-trigger">
-                <h2 class="section-title" data-i18n="services.title">Nos Services</h2>
+                <h2 class="section-title" data-i18n="services.title">Nos services</h2>
                 <div class="section-divider"></div>
+                <p class="section-lead" data-i18n="services.lead">Prestations sur devis, adaptées à votre espace et à votre rythme.</p>
             </div>
             <div class="services-grid">
                 <article class="card scroll-trigger">
-                    <div class="card-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=600&q=80" alt="Nettoyage résidentiel" class="card-img">
+                    <div class="card-img-wrap card-img-wrap--icon">
+                        <img src="assets/nettoyage_residentiel.jpeg" alt="" class="card-img card-img--icon" width="400" height="400" loading="lazy" decoding="async">
                     </div>
                     <div class="card-body">
-                        <h3 data-i18n="service1.title">Nettoyage Résidentiel</h3>
-                        <p data-i18n="service1.desc">Entretien régulier ou approfondi pour appartements et maisons bruxelloises, dans le respect de vos matériaux et de votre emploi du temps.</p>
+                        <h3 data-i18n="service1.title">Nettoyage résidentiel</h3>
+                        <p data-i18n="service1.desc">Entretien régulier ou approfondi pour appartements et maisons bruxelloises.</p>
+                        <ul class="service-points">
+                            <li data-i18n="service1.p1">Hebdomadaire ou ponctuel</li>
+                            <li data-i18n="service1.p2">Cuisine, sanitaires, sols, poussière</li>
+                            <li data-i18n="service1.p3">Sur devis selon surface</li>
+                        </ul>
+                        <p class="price-cue" data-i18n="service1.price">Sur devis — à partir d'un tarif horaire transparent</p>
                     </div>
                 </article>
                 <article class="card scroll-trigger">
-                    <div class="card-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=600&q=80" alt="Grand nettoyage" class="card-img">
+                    <div class="card-img-wrap card-img-wrap--icon">
+                        <img src="assets/grand_nettoyage.jpeg" alt="" class="card-img card-img--icon" width="400" height="400" loading="lazy" decoding="async">
                     </div>
                     <div class="card-body">
-                        <h3 data-i18n="service2.title">Grand Nettoyage &amp; Fin de Chantier</h3>
-                        <p data-i18n="service2.desc">Intervention complète après rénovation, état des lieux ou avant emménagement pour remettre votre bien à neuf.</p>
+                        <h3 data-i18n="service2.title">Grand nettoyage &amp; fin de chantier</h3>
+                        <p data-i18n="service2.desc">Intervention complète après rénovation, état des lieux ou avant emménagement.</p>
+                        <ul class="service-points">
+                            <li data-i18n="service2.p1">Poussière de chantier, traces, vitres</li>
+                            <li data-i18n="service2.p2">Remise à neuf avant entrée</li>
+                            <li data-i18n="service2.p3">Devis selon état et surface</li>
+                        </ul>
+                        <p class="price-cue" data-i18n="service2.price">Sur devis — forfait selon l'état des lieux</p>
                     </div>
                 </article>
                 <article class="card scroll-trigger">
-                    <div class="card-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="Bureaux et commercial" class="card-img">
+                    <div class="card-img-wrap card-img-wrap--icon">
+                        <img src="assets/bureaux.jpeg" alt="" class="card-img card-img--icon" width="400" height="400" loading="lazy" decoding="async">
                     </div>
                     <div class="card-body">
-                        <h3 data-i18n="service3.title">Bureaux &amp; Espaces Professionnels</h3>
-                        <p data-i18n="service3.desc">Maintien d'un cadre de travail sain, propre et soigné pour vos collaborateurs et vos clients dans toute la région bruxelloise.</p>
+                        <h3 data-i18n="service3.title">Bureaux &amp; espaces pro</h3>
+                        <p data-i18n="service3.desc">Cadre de travail sain et soigné pour vos équipes et vos clients.</p>
+                        <ul class="service-points">
+                            <li data-i18n="service3.p1">Bureaux, salles de réunion, sanitaires</li>
+                            <li data-i18n="service3.p2">Horaires flexibles (matin / soir)</li>
+                            <li data-i18n="service3.p3">Contrat régulier ou ponctuel</li>
+                        </ul>
+                        <p class="price-cue" data-i18n="service3.price">Sur devis — contrats mensuels possibles</p>
                     </div>
                 </article>
             </div>
@@ -122,21 +201,55 @@
             <div class="about-container">
                 <div class="about-text">
                     <span class="eyebrow" data-i18n="about.tag">À propos</span>
-                    <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;" data-i18n="about.title">Pourquoi Choisir Jana Cleaning</h2>
-                    <p data-i18n="about.p1">Basés à Bruxelles, nous répondons aux attentes des particuliers, syndics et entreprises locales. Nous allions rigueur d'exécution, produits respectueux des surfaces et ponctualité.</p>
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;" data-i18n="about.title">Pourquoi choisir Jana Cleaning</h2>
+                    <p data-i18n="about.p1">Entreprise locale basée à Bruxelles, nous intervenons chez les particuliers, syndics et entreprises des 19 communes. Rigueur, discrétion et ponctualité.</p>
                     <ul class="about-list">
                         <li data-i18n="about.li1">Personnel qualifié, discret et de confiance</li>
-                        <li data-i18n="about.li2">Produits d'entretien professionnels et écoresponsables</li>
+                        <li data-i18n="about.li2">Produits professionnels et écoresponsables</li>
                         <li data-i18n="about.li3">Devis clair et sans engagement sous 24 heures</li>
+                        <li data-i18n="about.li4">Entreprise locale — suivi humain, pas de call center</li>
                     </ul>
                 </div>
                 <div class="about-visual">
                     <div class="about-badge-card">
-                        <img src="assets/jana_logo.png" alt="Jana Cleaning" class="about-logo-icon">
+                        <img src="assets/jana_logo.png" alt="Jana Cleaning" class="about-logo-icon" width="84" height="84" loading="lazy">
                         <h3 data-i18n="about.cardTitle">Bruxelles-Capitale</h3>
-                        <p data-i18n="about.cardDesc">Interventions rapides dans l'ensemble des 19 communes bruxelloises.</p>
+                        <p data-i18n="about.cardDesc">Interventions dans l'ensemble des 19 communes bruxelloises.</p>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <section id="faq" class="section">
+            <div class="section-header scroll-trigger">
+                <h2 class="section-title" data-i18n="faq.title">Questions fréquentes</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="faq-list scroll-trigger">
+                <details class="faq-item">
+                    <summary data-i18n="faq.q1">Quels produits utilisez-vous&nbsp;?</summary>
+                    <p data-i18n="faq.a1">Des produits professionnels efficaces, choisis pour respecter les surfaces et limiter l'impact environnemental. Indiquez-nous toute allergie ou contrainte.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-i18n="faq.q2">Comment gérez-vous les clés et l'accès&nbsp;?</summary>
+                    <p data-i18n="faq.a2">En toute discrétion : remise de clés, code ou présence sur place selon votre préférence. Procédure simple et sécurisée.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-i18n="faq.q3">Intervenez-vous le samedi&nbsp;?</summary>
+                    <p data-i18n="faq.a3">Oui, selon disponibilités. Mentionnez vos créneaux dans le formulaire pour un devis adapté.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-i18n="faq.q4">Quelles zones couvrez-vous&nbsp;?</summary>
+                    <p data-i18n="faq.a4">Toute la Région de Bruxelles-Capitale et ses 19 communes. Hors région : contactez-nous pour étudier la demande.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-i18n="faq.q5">Puis-je arrêter un contrat régulier&nbsp;?</summary>
+                    <p data-i18n="faq.a5">Oui. Les entretiens réguliers restent souples ; les modalités sont précisées sur le devis, sans mauvaise surprise.</p>
+                </details>
+                <details class="faq-item">
+                    <summary data-i18n="faq.q6">Comment obtenir un prix&nbsp;?</summary>
+                    <p data-i18n="faq.a6">Via le formulaire ou par e-mail. Décrivez le type de bien, la surface et la commune : devis gratuit sous 24 h.</p>
+                </details>
             </div>
         </section>
 
@@ -144,62 +257,97 @@
             <div class="section-header scroll-trigger">
                 <h2 class="section-title" data-i18n="contact.title">Contactez-nous</h2>
                 <div class="section-divider"></div>
+                <p class="section-lead" data-i18n="contact.lead">Décrivez votre besoin — nous répondons sous 24 heures ouvrées.</p>
             </div>
-            <div class="contact-container scroll-trigger">
-                <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
-                    <input type="hidden" name="access_key" value="0b34823d-1b7f-4b19-acae-cfee06a7a4d4">
-                    <input type="hidden" name="subject" value="Nouvelle demande de devis - Jana Cleaning Bruxelles">
+            <div class="contact-layout scroll-trigger">
+                <aside class="contact-aside">
+                    <h3 data-i18n="contact.asideTitle">Autres moyens</h3>
+                    <a class="contact-channel" href="mailto:contact@janacleaning.be">
+                        <span class="channel-label" data-i18n="contact.emailLabel">E-mail</span>
+                        <span class="channel-value">contact@janacleaning.be</span>
+                    </a>
+                    <p class="contact-aside-note" data-i18n="contact.asideNote">Ajoutez votre numéro de téléphone dans le message si vous préférez être rappelé·e.</p>
+                    <ul class="contact-bullets">
+                        <li data-i18n="contact.b1">Devis gratuit, sans engagement</li>
+                        <li data-i18n="contact.b2">Réponse sous 24 h ouvrées</li>
+                        <li data-i18n="contact.b3">Bruxelles &amp; 19 communes</li>
+                    </ul>
+                </aside>
+                <div class="contact-container">
+                    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+                        <input type="hidden" name="access_key" value="0b34823d-1b7f-4b19-acae-cfee06a7a4d4">
+                        <input type="hidden" name="subject" value="Nouvelle demande de devis - Jana Cleaning Bruxelles">
+                        <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-                    <div class="form-group">
-                        <label for="name" data-i18n="contact.name">Nom complet</label>
-                        <input type="text" id="name" name="name" required placeholder="Gjyl Jana">
-                    </div>
-                    <div class="form-group">
-                        <label for="email" data-i18n="contact.email">Adresse e-mail</label>
-                        <input type="email" id="email" name="email" required placeholder="nom@exemple.be">
-                    </div>
-                    <div class="form-group">
-                        <label for="message" data-i18n="contact.message">Votre demande</label>
-                        <textarea id="message" name="message" required placeholder="Type d'espace, surface approximative, commune..."></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary submit-btn" data-i18n="contact.btn">Envoyer la demande</button>
-                </form>
-                <div id="form-success" class="success-message" style="display: none;" data-i18n="contact.success">Votre message a bien été envoyé. Nous vous répondrons dans les plus brefs délais.</div>
+                        <div class="form-group">
+                            <label for="name" data-i18n="contact.name">Nom complet</label>
+                            <input type="text" id="name" name="name" required autocomplete="name" placeholder="Votre nom">
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-i18n="contact.email">Adresse e-mail</label>
+                            <input type="email" id="email" name="email" required autocomplete="email" placeholder="nom@exemple.be">
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-i18n="contact.message">Votre demande</label>
+                            <textarea id="message" name="message" required placeholder="Type d'espace, surface, commune, créneaux..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary submit-btn" data-i18n="contact.btn">Envoyer la demande</button>
+                        <p class="form-hint" data-i18n="contact.hint">En envoyant ce formulaire, vous acceptez d'être recontacté·e au sujet de votre demande.</p>
+                    </form>
+                    <div id="form-success" class="success-message" hidden data-i18n="contact.success">Merci — message bien reçu. Nous vous répondons sous 24 heures ouvrées.</div>
+                    <div id="form-error" class="error-message" hidden data-i18n="contact.error">Envoi impossible. Réessayez ou écrivez-nous à contact@janacleaning.be.</div>
+                </div>
             </div>
         </section>
 
         <section id="privacy" class="section scroll-trigger">
             <div class="section-header">
-                <h2 class="section-title" data-i18n="privacy.title">Politique de Confidentialité</h2>
+                <h2 class="section-title" data-i18n="privacy.title">Politique de confidentialité</h2>
                 <div class="section-divider"></div>
             </div>
             <div class="privacy-box">
-                <p><strong data-i18n="privacy.date">Dernière mise à jour : Novembre 2026</strong></p>
-                <p data-i18n="privacy.intro">Jana Cleaning (Bruxelles) s'engage à protéger vos données personnelles conformément au Règlement Général sur la Protection des Données (RGPD).</p>
-                
+                <p><strong data-i18n="privacy.date">Dernière mise à jour : décembre 2026</strong></p>
+                <p data-i18n="privacy.intro">Jana Cleaning (Bruxelles) protège vos données personnelles conformément au RGPD.</p>
+
                 <h3 data-i18n="privacy.h1">1. Données collectées</h3>
-                <p data-i18n="privacy.p1">Via notre formulaire de contact, nous collectons uniquement votre nom, votre adresse e-mail et les informations nécessaires au traitement de votre demande.</p>
-                
-                <h3 data-i18n="privacy.h2">2. Finalité du traitement</h3>
-                <p data-i18n="privacy.p2">Ces données sont utilisées exclusivement pour établir votre devis et organiser nos prestations à Bruxelles. Elles ne sont ni cédées ni vendues à des tiers.</p>
-                
-                <h3 data-i18n="privacy.h3">3. Conservation et sécurité</h3>
-                <p data-i18n="privacy.p3">Vos informations sont conservées uniquement le temps nécessaire au suivi commercial et protégées contre tout accès non autorisé.</p>
+                <p data-i18n="privacy.p1">Via le formulaire : nom, e-mail et informations nécessaires au traitement de votre demande de devis.</p>
+
+                <h3 data-i18n="privacy.h2">2. Finalité et base légale</h3>
+                <p data-i18n="privacy.p2">Ces données servent uniquement à établir un devis et organiser les prestations (intérêt légitime / mesures précontractuelles). Elles ne sont ni vendues ni cédées à des tiers à des fins commerciales.</p>
+
+                <h3 data-i18n="privacy.h3">3. Sous-traitant formulaire</h3>
+                <p data-i18n="privacy.p3">L'envoi du formulaire est techniquement assuré par Web3Forms. Les messages nous sont transmis pour traitement commercial.</p>
+
+                <h3 data-i18n="privacy.h4">4. Conservation et sécurité</h3>
+                <p data-i18n="privacy.p4">Conservation limitée au suivi commercial, avec mesures raisonnables contre les accès non autorisés.</p>
+
+                <h3 data-i18n="privacy.h5">5. Vos droits</h3>
+                <p data-i18n="privacy.p5">Accès, rectification, effacement, limitation : contactez-nous à contact@janacleaning.be. Vous pouvez aussi introduire une réclamation auprès de l'autorité de contrôle belge (APD).</p>
             </div>
         </section>
     </main>
 
     <footer>
         <div class="footer-content">
-            <p data-i18n="footer.copy">&copy; 2026 Jana Cleaning Bruxelles. Tous droits réservés.</p>
+            <div class="footer-brand">
+                <p class="footer-name">Jana Cleaning</p>
+                <p data-i18n="footer.identity">Bruxelles, Belgique · Nettoyage résidentiel &amp; professionnel</p>
+                <p><a href="mailto:contact@janacleaning.be">contact@janacleaning.be</a></p>
+                <p class="footer-copy" data-i18n="footer.copy">&copy; 2026 Jana Cleaning. Tous droits réservés.</p>
+            </div>
             <ul class="footer-links">
                 <li><a href="#services" data-i18n="nav.services">Services</a></li>
                 <li><a href="#about" data-i18n="nav.about">À propos</a></li>
+                <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
                 <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
                 <li><a href="#privacy" data-i18n="nav.privacy">Confidentialité</a></li>
             </ul>
         </div>
     </footer>
+
+    <div class="mobile-cta" id="mobile-cta">
+        <a href="#contact" class="btn btn-primary" data-i18n="mobile.cta">Devis gratuit</a>
+    </div>
 
     <script src="scripts/script.js"></script>
 </body>
