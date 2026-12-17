@@ -168,7 +168,9 @@ textarea {
 .nav-right {
     display: flex;
     align-items: center;
-    gap: 1.2rem;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    min-width: 0;
 }
 
 /* Language Switcher */
@@ -726,22 +728,80 @@ textarea {
 }
 
 /* Privacy Box */
-.privacy-box {
+/* Compact collapsible privacy */
+.privacy-section {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.privacy-details {
+    max-width: min(42rem, 100%);
+    margin: 0 auto;
     background: var(--card-bg);
     border: 1px solid var(--border-color);
-    max-width: min(51.25rem, 100%);
-    margin: 0 auto;
-    padding: clamp(1.5rem, 5vw, 3rem);
-    border-radius: 1.25rem;
+    border-radius: 0.85rem;
+    overflow: hidden;
+}
+
+.privacy-details summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.95rem 1.15rem;
+    font-weight: 700;
+    color: var(--text-main);
     font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.privacy-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.privacy-details summary::after {
+    content: "+";
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.privacy-details[open] summary::after {
+    content: "–";
+}
+
+.privacy-details summary:hover {
+    color: var(--primary);
+}
+
+.privacy-box {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    border-radius: 0;
+    max-width: none;
+    margin: 0;
+    padding: 1rem 1.15rem 1.25rem;
+    font-size: 0.88rem;
     color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.privacy-box p + p {
+    margin-top: 0.65rem;
+}
+
+.privacy-date {
+    margin-bottom: 0.35rem;
+    font-size: 0.8rem;
 }
 
 .privacy-box h3 {
     color: var(--text-main);
-    margin-top: 1.75rem;
-    margin-bottom: 0.5rem;
-    font-size: 1.15rem;
+    margin-top: 1rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.95rem;
 }
 
 /* Footer */
@@ -899,31 +959,57 @@ footer {
         padding: 0.5rem 0;
     }
 
+    /* Header CTA must NOT stretch full width on small screens */
     .nav-cta {
-        width: 100%;
-        min-height: 2.75rem;
+        width: auto !important;
+        min-width: 0;
+        min-height: 2.25rem;
+        padding: 0.45rem 0.85rem !important;
+        font-size: 0.85rem !important;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        white-space: nowrap;
     }
 
     .lang-switcher {
-        gap: 0.15rem;
+        gap: 0.1rem;
+        padding: 0.15rem;
     }
 
     .lang-btn {
-        padding: 0.35rem 0.45rem;
-        min-height: 2.25rem;
+        padding: 0.3rem 0.4rem;
+        min-height: 2rem;
+        font-size: 0.72rem;
+        gap: 0.2rem;
+    }
+
+    .lang-btn .flag-icon {
+        width: 14px;
+        height: 10px;
     }
 
     .logo-text {
-        max-width: 42vw;
+        max-width: 5.5rem;
         overflow: hidden;
         text-overflow: ellipsis;
     }
 
+    .nav-container {
+        padding: 0.65rem var(--pad-x);
+        gap: 0.5rem;
+    }
+
+    .nav-right {
+        gap: 0.35rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
     .hero-actions .btn {
-        flex: 1 1 12rem;
+        width: 100%;
         min-height: 2.75rem;
         display: inline-flex;
         align-items: center;
@@ -943,22 +1029,36 @@ footer {
 
     .contact-container,
     .privacy-box {
-        padding: 1.35rem 1rem;
+        padding: 1.1rem 0.95rem;
         border-radius: 0.85rem;
+    }
+
+    /* Flags only — saves header width */
+    .lang-btn span {
+        display: none;
+    }
+
+    .lang-btn {
+        padding: 0.35rem;
+    }
+
+    .logo-text {
+        display: none;
     }
 }
 
 @media (pointer: coarse) {
-    .btn,
-    .lang-btn,
+    .btn:not(.nav-cta):not(.lang-btn),
     .submit-btn {
         min-height: 2.75rem;
     }
 
-    .nav-links a:not(.btn) {
-        min-height: 2.75rem;
-        display: inline-flex;
-        align-items: center;
+    .lang-btn {
+        min-height: 2rem;
+    }
+
+    .nav-cta {
+        min-height: 2.25rem;
     }
 }
 
@@ -1020,6 +1120,7 @@ footer {
     flex-shrink: 0;
     padding: 0.55rem 1.1rem;
     font-size: 0.9rem;
+    white-space: nowrap;
 }
 
 .nav-right {
@@ -1307,25 +1408,32 @@ footer {
     font-size: 0.85rem;
 }
 
-/* Mobile sticky CTA */
+/* Mobile sticky CTA — sits above Netlify badge / home indicator */
 .mobile-cta {
     display: none;
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 90;
-    padding: 0.75rem var(--pad-x) calc(0.75rem + env(safe-area-inset-bottom));
-    background: linear-gradient(to top, rgba(10, 14, 26, 0.96), rgba(10, 14, 26, 0.88));
+    z-index: 9990;
+    padding: 0.65rem var(--pad-x) calc(0.65rem + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(to top, rgba(10, 14, 26, 0.98), rgba(10, 14, 26, 0.92));
     border-top: 1px solid var(--border-color);
     backdrop-filter: blur(10px);
+    pointer-events: none;
 }
 .mobile-cta .btn {
+    pointer-events: auto;
     width: 100%;
     min-height: 2.75rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-left: 1rem;
+    padding-right: 1rem;
 }
 .mobile-cta.hide {
     display: none !important;
@@ -1333,9 +1441,12 @@ footer {
 @media (max-width: 768px) {
     .mobile-cta {
         display: block;
+        /* leave room for Netlify floating badge */
+        bottom: 3.25rem;
+        padding-bottom: 0.65rem;
     }
     body {
-        padding-bottom: 4.5rem;
+        padding-bottom: 7.5rem;
     }
 }
 
